@@ -53,7 +53,7 @@ export const PATH_STEPS = [
   {
     iconName: "Compass",
     title: "Browse Courses",
-    description: "Explore our diverse catalog of 35+ professional courses and find your perfect fit.",
+    description: "Explore our 10 career-focused programs and find your perfect fit.",
     color: "#6366f1",
     shadowColor: "rgba(99, 102, 241, 0.3)"
   },

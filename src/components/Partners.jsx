@@ -8,8 +8,7 @@ export default function Partners() {
         <h2 className="stats-title">Our Students Work At</h2>
         <p className="stats-subtitle">
           Join a community of achievers. Our graduates are highly sought after and have
-          successfully secured positions at over <strong>300+</strong> top-tier tech companies
-          globally.
+          successfully secured positions at leading tech companies.
         </p>
         <div className="companies-grid">
           {PARTNERS.map((partner, index) => (

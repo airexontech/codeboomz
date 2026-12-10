@@ -1,5 +1,5 @@
 import React from 'react';
-import { BookOpen, Users, Award, Handshake } from 'lucide-react';
+import { BookOpen, Users, Award, MapPin } from 'lucide-react';
 import FAQ from '../components/FAQ';
 
 export default function About() {
@@ -27,7 +27,7 @@ export default function About() {
                 <BookOpen size={24} />
               </div>
               <div className="stat-info">
-                <h3>10+</h3>
+                <h3>10</h3>
                 <p>Courses</p>
               </div>
             </div>
@@ -37,7 +37,7 @@ export default function About() {
                 <Users size={24} />
               </div>
               <div className="stat-info">
-                <h3>5000+</h3>
+                <h3>1500+</h3>
                 <p>Students</p>
               </div>
             </div>
@@ -47,18 +47,18 @@ export default function About() {
                 <Award size={24} />
               </div>
               <div className="stat-info">
-                <h3>20+</h3>
+                <h3>10+</h3>
                 <p>Experts</p>
               </div>
             </div>
 
             <div className="stat-item">
               <div className="stat-icon-wrapper">
-                <Handshake size={24} />
+                <MapPin size={24} />
               </div>
               <div className="stat-info">
-                <h3>200+</h3>
-                <p>Partners</p>
+                <h3>Kondapur</h3>
+                <p>Hyderabad Campus</p>
               </div>
             </div>
           </div>
