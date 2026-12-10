@@ -1,4 +1,5 @@
 import React from 'react';
+import Seo from '../components/Seo';
 import { Link } from 'react-router-dom';
 import { Check, BookOpen, Zap, Award } from 'lucide-react';
 import { PRICING_PLANS } from '../data/pricingData';
@@ -11,6 +12,12 @@ const pricingIconMap = {
 
 export default function Pricing() {
   return (
+    <>
+    <Seo
+      title="Course Fees & Pricing Plans | Code Boomz"
+      description="Compare Code Boomz training plans and course fees for software development, AI, data and cloud programs in Hyderabad."
+      path="/pricing"
+    />
     <div className="section container" style={{ paddingTop: '2rem', paddingBottom: '5rem' }}>
       <div className="text-center mb-12">
         <h1 className="display-4 fw-bold mb-3" style={{ fontSize: '2.5rem', fontWeight: 800 }}>
@@ -135,5 +142,6 @@ export default function Pricing() {
         })}
       </div>
     </div>
+    </>
   );
 }

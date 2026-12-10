@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import Seo from '../components/Seo';
 import { useLocation } from 'react-router-dom';
 import { 
   Phone, Mail, MapPin, Send, CheckCircle2, 
@@ -72,6 +73,12 @@ export default function Contact() {
   };
 
   return (
+    <>
+    <Seo
+      title="Contact Code Boomz | Kondapur, Hyderabad"
+      description="Call +91 83280 83619 or email admissions@codeboomz.com to ask about courses, fees and upcoming batches at Code Boomz, Kondapur, Hyderabad."
+      path="/contact"
+    />
     <div className="contact-page-wrapper">
       {/* Contact Header */}
       <div className="contact-header">
@@ -339,5 +346,6 @@ export default function Contact() {
         </div>
       )}
     </div>
+    </>
   );
 }

@@ -1,4 +1,5 @@
 import React, { useState, useRef } from 'react';
+import Seo from '../components/Seo';
 import { Link } from 'react-router-dom';
 import { 
   Compass, Search, MessageSquare, ArrowDown, 
@@ -40,6 +41,12 @@ export default function Courses() {
   });
 
   return (
+    <>
+    <Seo
+      title="Courses in AI, Full Stack, Data Science & Cloud | Code Boomz"
+      description="Explore 10 career-focused programs: Java & Python Full Stack, Generative AI, Machine Learning, Data Science, Analytics, Cloud & DevOps and Cybersecurity."
+      path="/courses"
+    />
     <div className="courses-page-redesign">
       {/* Premium Hero Section */}
       <section className="courses-hero-premium">
@@ -194,5 +201,6 @@ export default function Courses() {
         </div>
       </section>
     </div>
+    </>
   );
 }

@@ -1,9 +1,16 @@
 import React from 'react';
+import Seo from '../components/Seo';
 import { BookOpen, Users, Award, MapPin } from 'lucide-react';
 import FAQ from '../components/FAQ';
 
 export default function About() {
   return (
+    <>
+    <Seo
+      title="About Code Boomz | Tech Training Institute in Kondapur"
+      description="Code Boomz is a tech training institute in Kondapur, Hyderabad. 1500+ students trained in software development, AI, data and cloud."
+      path="/about"
+    />
     <div className="about-page">
       {/* About Hero */}
       <div className="about-hero">
@@ -114,5 +121,6 @@ export default function About() {
         </div>
       </div>
     </div>
+    </>
   );
 }

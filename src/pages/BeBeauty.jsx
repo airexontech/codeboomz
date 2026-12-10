@@ -1,4 +1,5 @@
 import React from 'react';
+import Seo from '../components/Seo';
 
 // BE BEAUTY Logo Vector
 const BeBeautyLogo = ({ size = 200, color = "#c5a059" }) => (
@@ -45,6 +46,13 @@ const BeBeautyLogo = ({ size = 200, color = "#c5a059" }) => (
 
 export default function BeBeauty() {
   return (
+    <>
+    <Seo
+      title="BE BEAUTY | Code Boomz"
+      description="BE BEAUTY brand page."
+      path="/be-beauty"
+      noindex
+    />
     <div className="brand-showcase">
       <header className="brand-header">
         <h1 className="brand-title">BE BEAUTY</h1>
@@ -114,5 +122,6 @@ export default function BeBeauty() {
         </div>
       </div>
     </div>
+    </>
   );
 }
