@@ -45,13 +45,11 @@ A modern, high-performance recreation and upgrade of the [CodeBoomz](https://cod
 6. **Contact & Admissions Page (`/contact`)**
    - Custom course selector dropdown with tech logos.
    - Working contact form with Google Apps Script endpoint integration.
-   - Direct call card (`+91 832-8083619`) and official email (`codeboomz@gmail.com`).
+   - Direct call card (`+91 832-8083619`) and emails (`info@codeboomz.com`, `admissions@codeboomz.com`).
    - Office location: *Survey No.6, MR Prime, 1st floor, BP Raju Marg, Whitefields, Kondapur, Hyderabad, Telangana 500084*.
    - Embedded interactive Google Map (Kondapur, Hyderabad).
    - FAQ accordion and animated Success Confirmation Modal.
 
-7. **Brand Showcase (`/be-beauty`)**
-   - Recreated vector branding showcase page with SVG bezier curves and champagne gold color palette.
 
 ---
 

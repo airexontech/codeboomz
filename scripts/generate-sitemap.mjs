@@ -56,7 +56,7 @@ ErrorDocument 404 /404.html
   RewriteCond %{REQUEST_FILENAME} -d [OR]
   RewriteCond %{REQUEST_FILENAME} -l
   RewriteRule ^ - [L]
-  RewriteRule ^(about|courses|pricing|contact|be-beauty)/?$ /index.html [L]
+  RewriteRule ^(about|courses|pricing|contact)/?$ /index.html [L]
   RewriteRule ^courses/(${courseSlugs.join('|')})/?$ /index.html [L]
 </IfModule>
 # END SPA ROUTES`;

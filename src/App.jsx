@@ -11,7 +11,6 @@ import Courses from './pages/Courses';
 import CourseDetail from './pages/CourseDetail';
 import Pricing from './pages/Pricing';
 import Contact from './pages/Contact';
-import BeBeauty from './pages/BeBeauty';
 import NotFound from './pages/NotFound';
 
 export default function App() {
@@ -50,7 +49,6 @@ export default function App() {
 
             <Route path="/pricing" element={<Pricing />} />
             <Route path="/contact" element={<Contact />} />
-            <Route path="/be-beauty" element={<BeBeauty />} />
 
             {/* Fallback */}
             <Route path="*" element={<NotFound />} />

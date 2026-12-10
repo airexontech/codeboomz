@@ -8,7 +8,7 @@ ErrorDocument 404 /404.html
   RewriteCond %{REQUEST_FILENAME} -d [OR]
   RewriteCond %{REQUEST_FILENAME} -l
   RewriteRule ^ - [L]
-  RewriteRule ^(about|courses|pricing|contact|be-beauty)/?$ /index.html [L]
+  RewriteRule ^(about|courses|pricing|contact)/?$ /index.html [L]
   RewriteRule ^courses/(java-full-stack-ai-cloud|java-full-stack|python-full-stack-ai-ml|python-full-stack|ai-powered-software-development|ai-software-development|forward-deployed-ai-engineer|forward-deployed-ai|generative-ai-agentic-ai|genai|ai-machine-learning-engineering|ai-ml-engineering|data-science-ai-ml|data-science|data-analytics-bi|data-analytics|cloud-computing-devops|cloud-devops|cybersecurity-ethical-hacking|cyber-security)/?$ /index.html [L]
 </IfModule>
 # END SPA ROUTES
