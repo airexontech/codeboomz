@@ -1,6 +1,8 @@
 import React from 'react';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import ScrollToTop from './components/ScrollToTop';
+import MobileCtaBar from './components/MobileCtaBar';
+import PixelPageView from './components/PixelPageView';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 
@@ -17,6 +19,7 @@ export default function App() {
   return (
     <BrowserRouter>
       <ScrollToTop />
+      <PixelPageView />
       <div style={{ display: 'flex', flexDirection: 'column', minHeight: '100vh' }}>
         <Navbar />
         <div style={{ flex: 1, paddingTop: 'var(--header-height)' }}>
@@ -55,6 +58,7 @@ export default function App() {
           </Routes>
         </div>
         <Footer />
+        <MobileCtaBar />
       </div>
     </BrowserRouter>
   );

@@ -7,17 +7,21 @@ import {
 } from 'lucide-react';
 import { COURSES } from '../data/coursesData';
 
-const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxdcKVHGyOML3W8ERfNB-See2r-OD22gqAjuFgCe5EVLzfbYdnoQ7U7Qkhm1W7I2_Rd/exec";
+import { submitLead, normalizeIndianMobile, trackPixel, WHATSAPP_URL, PHONE_DISPLAY, PHONE_E164 } from '../lib/leads';
 
 export default function Contact() {
   const location = useLocation();
   const [formData, setFormData] = useState({
     name: '',
     email: '',
+    phone: '',
+    sameWhatsapp: true,
+    whatsapp: '',
     course: '',
     message: ''
   });
-  const [status, setStatus] = useState('idle'); // 'idle' | 'sending' | 'success'
+  const [errors, setErrors] = useState({});
+  const [status, setStatus] = useState('idle'); // 'idle' | 'sending' | 'success' | 'error'
   const [dropdownOpen, setDropdownOpen] = useState(false);
 
   // Pre-fill course from query param if available
@@ -36,8 +40,9 @@ export default function Contact() {
   }, [location.search]);
 
   const handleChange = (e) => {
-    const { name, value } = e.target;
-    setFormData((prev) => ({ ...prev, [name]: value }));
+    const { name, value, type, checked } = e.target;
+    setFormData((prev) => ({ ...prev, [name]: type === 'checkbox' ? checked : value }));
+    setErrors((prev) => ({ ...prev, [name]: undefined }));
   };
 
   const handleSelectCourse = (courseName) => {
@@ -45,31 +50,32 @@ export default function Contact() {
     setDropdownOpen(false);
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
+    const phone = normalizeIndianMobile(formData.phone);
+    const whatsapp = formData.sameWhatsapp ? null : normalizeIndianMobile(formData.whatsapp);
+    const next = {};
+    if (!phone) next.phone = 'Enter a valid 10-digit mobile number';
+    if (!formData.sameWhatsapp && !whatsapp) next.whatsapp = 'Enter a valid WhatsApp number';
+    if (Object.keys(next).length) { setErrors(next); return; }
+
     setStatus('sending');
-
-    const body = new URLSearchParams();
-    body.append('name', formData.name);
-    body.append('email', formData.email);
-    body.append('course', formData.course || 'General Inquiry');
-    body.append('message', formData.message);
-
-    fetch(GOOGLE_SCRIPT_URL, {
-      method: 'POST',
-      body: body,
-      mode: 'no-cors'
-    })
-      .then(() => {
-        setStatus('success');
-        setFormData({ name: '', email: '', course: '', message: '' });
-      })
-      .catch((err) => {
-        console.error('Submission error:', err);
-        // Fallback: still inform user so they are not stuck
-        alert('Thank you for reaching out! We will contact you soon.');
-        setStatus('idle');
+    try {
+      await submitLead({
+        name: formData.name.trim(),
+        email: formData.email.trim(),
+        phone,
+        whatsapp,
+        course: formData.course,
+        message: formData.message,
+        source: 'Contact page',
       });
+      setStatus('success');
+      setFormData({ name: '', email: '', phone: '', sameWhatsapp: true, whatsapp: '', course: '', message: '' });
+    } catch (err) {
+      console.error('Submission error:', err);
+      setStatus('error');
+    }
   };
 
   return (
@@ -116,18 +122,66 @@ export default function Contact() {
                 </div>
 
                 <div className="form-group">
-                  <label htmlFor="email">Email Address</label>
-                  <input
-                    id="email"
-                    type="email"
-                    name="email"
-                    className="form-input"
-                    value={formData.email}
-                    onChange={handleChange}
-                    placeholder="email@example.com"
-                    required
-                  />
+                  <label htmlFor="phone">Mobile Number</label>
+                  <div className="enq-phone contact-phone">
+                    <span className="enq-prefix">+91</span>
+                    <input
+                      id="phone"
+                      type="tel"
+                      name="phone"
+                      inputMode="numeric"
+                      autoComplete="tel-national"
+                      maxLength={14}
+                      className="form-input"
+                      value={formData.phone}
+                      onChange={handleChange}
+                      placeholder="10-digit mobile"
+                      aria-invalid={!!errors.phone}
+                      required
+                    />
+                  </div>
+                  {errors.phone && <span className="enq-error">{errors.phone}</span>}
+                  <label className="enq-check">
+                    <input type="checkbox" name="sameWhatsapp" checked={formData.sameWhatsapp} onChange={handleChange} />
+                    This number is on WhatsApp
+                  </label>
                 </div>
+              </div>
+
+              {!formData.sameWhatsapp && (
+                <div className="form-group">
+                  <label htmlFor="whatsapp">WhatsApp Number</label>
+                  <div className="enq-phone contact-phone">
+                    <span className="enq-prefix">+91</span>
+                    <input
+                      id="whatsapp"
+                      type="tel"
+                      name="whatsapp"
+                      inputMode="numeric"
+                      maxLength={14}
+                      className="form-input"
+                      value={formData.whatsapp}
+                      onChange={handleChange}
+                      placeholder="10-digit WhatsApp number"
+                      aria-invalid={!!errors.whatsapp}
+                    />
+                  </div>
+                  {errors.whatsapp && <span className="enq-error">{errors.whatsapp}</span>}
+                </div>
+              )}
+
+              <div className="form-group">
+                <label htmlFor="email">Email Address (optional)</label>
+                <input
+                  id="email"
+                  type="email"
+                  name="email"
+                  autoComplete="email"
+                  className="form-input"
+                  value={formData.email}
+                  onChange={handleChange}
+                  placeholder="email@example.com"
+                />
               </div>
 
               {/* Custom Course Dropdown */}
@@ -192,7 +246,7 @@ export default function Contact() {
               </div>
 
               <div className="form-group">
-                <label htmlFor="message">Your Questions / Goals</label>
+                <label htmlFor="message">Your Questions / Goals (optional)</label>
                 <textarea
                   id="message"
                   name="message"
@@ -200,8 +254,7 @@ export default function Contact() {
                   value={formData.message}
                   onChange={handleChange}
                   rows={4}
-                  placeholder="Tell us about your background and what you want to achieve..."
-                  required
+                  placeholder="Tell us about your background and what you want to achieve (optional)"
                 ></textarea>
               </div>
 
@@ -213,6 +266,12 @@ export default function Contact() {
                 {status === 'sending' ? 'Sending...' : 'Schedule Discussion'}{' '}
                 <Send size={18} style={{ marginLeft: '6px' }} />
               </button>
+              {status === 'error' && (
+                <p className="enq-error enq-error-box" role="alert">
+                  Couldn't send right now. Please call <a href={`tel:+${PHONE_E164}`}>{PHONE_DISPLAY}</a> or{' '}
+                  <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">message us on WhatsApp</a>.
+                </p>
+              )}
             </form>
           </div>
 
@@ -224,7 +283,7 @@ export default function Contact() {
             </div>
 
             <div className="info-list">
-              <a href="tel:+918328083619" className="call-action-card">
+              <a href="tel:+918328083619" className="call-action-card" onClick={() => trackPixel('Contact', { method: 'call', placement: 'contact_page' })}>
                 <div className="call-icon">
                   <Phone size={24} />
                 </div>

@@ -3,6 +3,9 @@ ErrorDocument 404 /404.html
 <IfModule mod_rewrite.c>
   RewriteEngine On
   RewriteBase /
+  # Send www.codeboomz.com to codeboomz.com (one version for Google)
+  RewriteCond %{HTTP_HOST} ^www\.codeboomz\.com$ [NC]
+  RewriteRule ^(.*)$ https://codeboomz.com/$1 [R=301,L]
   RewriteRule ^index\.html$ - [L]
   RewriteCond %{REQUEST_FILENAME} -f [OR]
   RewriteCond %{REQUEST_FILENAME} -d [OR]
