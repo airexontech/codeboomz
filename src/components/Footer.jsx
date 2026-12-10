@@ -10,7 +10,7 @@ export default function Footer() {
       <div className="container footer-content">
         <div className="footer-section">
           <div className="footer-logo">
-            <img src="/logo.png" alt="Code Boomz" loading="lazy" />
+            <img src="/assets/logo-256.webp" alt="Code Boomz" loading="lazy" width="48" height="48" />
             <h3>Code Boomz</h3>
           </div>
           <p>
@@ -58,7 +58,10 @@ export default function Footer() {
         <div className="footer-section">
           <h4>Contact Us</h4>
           <p style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '8px' }}>
-            <Mail size={16} /> codeboomz@gmail.com
+            <Mail size={16} /> <a href="mailto:info@codeboomz.com">info@codeboomz.com</a>
+          </p>
+          <p style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '8px' }}>
+            <Mail size={16} /> <a href="mailto:admissions@codeboomz.com">admissions@codeboomz.com</a>
           </p>
           <p style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '16px' }}>
             <Phone size={16} /> +91 832-8083619

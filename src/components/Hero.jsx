@@ -5,10 +5,7 @@ import { ArrowRight, Code, Sparkles, Terminal } from 'lucide-react';
 export default function Hero() {
   return (
     <div className="hero">
-      <div 
-        className="hero-background" 
-        style={{ backgroundImage: `url('/assets/HeroSection-C9gw-Eft.jpg')` }}
-      >
+      <div className="hero-background">
         <div className="code-pattern"></div>
       </div>
       

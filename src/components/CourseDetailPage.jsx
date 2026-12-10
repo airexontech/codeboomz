@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { 
-  Star, Users, Check, ChevronDown, Award, 
+  Check, ChevronDown, Award,
   ShieldCheck, ArrowRight, Zap, Target, BookOpen, Clock, 
   Code2, CheckCircle2, MessageSquare, Layers, Sparkles 
 } from 'lucide-react';
@@ -64,23 +64,14 @@ export default function CourseDetailPage({ courseData }) {
               </div>
             )}
 
-            <div className="hero-meta-row">
-              <div className="meta-pill">
-                <Star size={16} fill="#fbbf24" stroke="#fbbf24" />
-                <span>{courseData.rating || 4.9}</span>
-                <span className="count">({courseData.ratingCount || "8.5k"})</span>
-              </div>
-              <div className="meta-pill">
-                <Users size={16} />
-                <span>{courseData.learners || "450,000"} Enrolled</span>
-              </div>
-              {courseData.duration && (
+            {courseData.duration && (
+              <div className="hero-meta-row">
                 <div className="meta-pill">
                   <Clock size={16} />
                   <span>{courseData.duration}</span>
                 </div>
-              )}
-            </div>
+              </div>
+            )}
 
             <div className="hero-cta-group">
               <Link to={enquiryUrl} className="enroll-prime-btn">

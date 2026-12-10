@@ -80,7 +80,7 @@ export default function About() {
             </div>
             <div className="mv-visual">
               <img
-                src="/assets/Mission-BJr6F1Jr.jpg"
+                src="/assets/Mission.webp"
                 alt="Our Mission"
                 loading="lazy"
               />
@@ -98,7 +98,7 @@ export default function About() {
             </div>
             <div className="mv-visual">
               <img
-                src="/assets/vision-C-FluxPE.jpg"
+                src="/assets/vision.webp"
                 alt="Our Vision"
                 loading="lazy"
               />

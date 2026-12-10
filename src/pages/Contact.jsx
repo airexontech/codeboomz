@@ -232,8 +232,9 @@ export default function Contact() {
                   <Mail size={20} />
                 </div>
                 <div className="info-content">
-                  <h4>Official Support</h4>
-                  <p>codeboomz@gmail.com</p>
+                  <h4>Email Us</h4>
+                  <p><a href="mailto:info@codeboomz.com">info@codeboomz.com</a></p>
+                  <p><a href="mailto:admissions@codeboomz.com">admissions@codeboomz.com</a> (admissions)</p>
                 </div>
               </div>
 

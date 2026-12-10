@@ -54,7 +54,7 @@ export default function Navbar() {
     <nav className={`navbar ${scrolled ? 'scrolled' : ''}`}>
       <div className="container nav-content">
         <Link to="/" className="logo" onClick={closeMobileMenu}>
-          <img src="/logo.png" alt="Code Boomz" className="nav-logo-img" />
+          <img src="/assets/logo-256.webp" alt="Code Boomz" className="nav-logo-img" width="60" height="60" />
           <span>Code Boomz</span>
         </Link>
 
