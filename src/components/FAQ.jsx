@@ -7,8 +7,8 @@ import {
 const FAQ_ITEMS = [
   {
     icon: <HelpCircle size={22} />,
-    question: "What is Code Boomz Academy?",
-    answer: "Code Boomz Academy is a premium learning ecosystem designed to bridge the gap between academic knowledge and industry expectations. We provide mentors from top tier companies, project-based learning, and a community of high-achievers. Our mission is to accelerate your career growth with industry-vetted curriculums."
+    question: "What is CodeBoomz Academy?",
+    answer: "CodeBoomz Academy is a premium learning ecosystem designed to bridge the gap between academic knowledge and industry expectations. We provide mentors from top tier companies, project-based learning, and a community of high-achievers. Our mission is to accelerate your career growth with industry-vetted curriculums."
   },
   {
     icon: <Clock size={22} />,
@@ -27,7 +27,7 @@ const FAQ_ITEMS = [
   },
   {
     icon: <CreditCard size={22} />,
-    question: "What are the Code Boomz Academy fees?",
+    question: "What are the CodeBoomz Academy fees?",
     answer: "We offer competitive pricing with scholarship options and interest-free EMI plans. Since fees vary by specialization and duration, we recommend booking a free career counseling call to get a personalized quote."
   },
   {
@@ -53,7 +53,7 @@ export default function FAQ() {
           Got <span className="highlight-text">Questions?</span> We have Answers
         </h2>
         <p className="faq-subtitle">
-          Everything you need to know about starting your journey with Code Boomz.
+          Everything you need to know about starting your journey with CodeBoomz.
         </p>
       </div>
 

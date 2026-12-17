@@ -20,7 +20,7 @@ export default function Features() {
   return (
     <div className="section container features-section">
       <div className="text-center mb-8">
-        <h2 className="section-title">The Code Boomz Advantage</h2>
+        <h2 className="section-title">The CodeBoomz Advantage</h2>
         <p className="section-subtitle">
           We don't just teach code; we build careers through a premium, result-oriented learning ecosystem.
         </p>

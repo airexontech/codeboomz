@@ -1,5 +1,5 @@
 import React, { useState, useRef } from 'react';
-import Seo from '../components/Seo';
+import Seo, { SITE_URL, breadcrumb } from '../components/Seo';
 import { Link } from 'react-router-dom';
 import { 
   Compass, Search, MessageSquare, ArrowDown, 
@@ -43,9 +43,21 @@ export default function Courses() {
   return (
     <>
     <Seo
-      title="Courses in AI, Full Stack, Data Science & Cloud | Code Boomz"
+      title="AI, Full Stack and Data Courses Hyderabad | CodeBoomz"
       description="Explore 10 career-focused programs: Java & Python Full Stack, Generative AI, Machine Learning, Data Science, Analytics, Cloud & DevOps and Cybersecurity."
       path="/courses"
+      jsonLd={{
+        '@context': 'https://schema.org',
+        '@graph': [
+          {
+            '@type': 'ItemList',
+            itemListElement: COURSES.map((c, i) => ({
+              '@type': 'ListItem', position: i + 1, name: c.title, url: `${SITE_URL}/courses/${c.slug}`,
+            })),
+          },
+          breadcrumb([['Courses', '/courses']]),
+        ],
+      }}
     />
     <div className="courses-page-redesign">
       {/* Premium Hero Section */}
@@ -57,8 +69,8 @@ export default function Courses() {
             New Industry Curriculum 2026
           </span>
           <h1 className="courses-hero-headline">
-            Build the Skills. <br />
-            <span className="highlight-gradient">Create the Future.</span>
+            AI, Full Stack and Data <br />
+            <span className="highlight-gradient">Courses in Hyderabad</span>
           </h1>
           <p className="courses-hero-subtext">
             Industry-focused technology programs in Full Stack Development, AI,

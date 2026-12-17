@@ -8,8 +8,8 @@ export default function NotFound() {
   return (
     <>
       <Seo
-        title="Page Not Found | Code Boomz"
-        description="The page you are looking for does not exist. Browse Code Boomz courses or get in touch with our admissions team."
+        title="Page Not Found | CodeBoomz"
+        description="The page you are looking for does not exist. Browse CodeBoomz courses or get in touch with our admissions team."
         path={location.pathname}
         noindex
       />

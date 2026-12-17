@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import Seo from '../components/Seo';
-import { useLocation } from 'react-router-dom';
+import Seo, { breadcrumb } from '../components/Seo';
+import { Link, useLocation } from 'react-router-dom';
 import { 
   Phone, Mail, MapPin, Send, CheckCircle2, 
   ChevronDown, Check, Linkedin, Twitter, Instagram 
@@ -18,7 +18,8 @@ export default function Contact() {
     sameWhatsapp: true,
     whatsapp: '',
     course: '',
-    message: ''
+    message: '',
+    consent: false,
   });
   const [errors, setErrors] = useState({});
   const [status, setStatus] = useState('idle'); // 'idle' | 'sending' | 'success' | 'error'
@@ -57,6 +58,7 @@ export default function Contact() {
     const next = {};
     if (!phone) next.phone = 'Enter a valid 10-digit mobile number';
     if (!formData.sameWhatsapp && !whatsapp) next.whatsapp = 'Enter a valid WhatsApp number';
+    if (!formData.consent) next.consent = 'Please tick this box so we can contact you';
     if (Object.keys(next).length) { setErrors(next); return; }
 
     setStatus('sending');
@@ -69,9 +71,10 @@ export default function Contact() {
         course: formData.course,
         message: formData.message,
         source: 'Contact page',
+        consent: 'Yes',
       });
       setStatus('success');
-      setFormData({ name: '', email: '', phone: '', sameWhatsapp: true, whatsapp: '', course: '', message: '' });
+      setFormData({ name: '', email: '', phone: '', sameWhatsapp: true, whatsapp: '', course: '', message: '', consent: false });
     } catch (err) {
       console.error('Submission error:', err);
       setStatus('error');
@@ -81,16 +84,17 @@ export default function Contact() {
   return (
     <>
     <Seo
-      title="Contact Code Boomz | Kondapur, Hyderabad"
-      description="Call +91 83280 83619 or email admissions@codeboomz.com to ask about courses, fees and upcoming batches at Code Boomz, Kondapur, Hyderabad."
+      title="Contact CodeBoomz | Kondapur, Hyderabad"
+      description="Call +91 83280 83619 or email admissions@codeboomz.com to ask about courses, fees and upcoming batches at CodeBoomz, Kondapur, Hyderabad."
       path="/contact"
+      jsonLd={{ '@context': 'https://schema.org', ...breadcrumb([['Contact', '/contact']]) }}
     />
     <div className="contact-page-wrapper">
       {/* Contact Header */}
       <div className="contact-header">
         <h1 className="contact-title">
-          Master Your Future, <br />
-          <span className="highlight">Let's Talk.</span>
+          Contact CodeBoomz <br />
+          <span className="highlight">in Kondapur, Hyderabad</span>
         </h1>
         <p className="contact-subtitle">
           Confused about which course to pick? Just give us a call! We'll help you find
@@ -105,7 +109,7 @@ export default function Contact() {
           {/* Contact Form */}
           <div className="contact-form-card">
             <h2>Send us a Message</h2>
-            <form onSubmit={handleSubmit}>
+            <form onSubmit={handleSubmit} data-clarity-mask="true">
               <div className="form-group-row">
                 <div className="form-group">
                   <label htmlFor="name">Full Name</label>
@@ -258,6 +262,15 @@ export default function Contact() {
                 ></textarea>
               </div>
 
+              <label className="lead-check lead-consent">
+                <input type="checkbox" name="consent" checked={formData.consent} onChange={handleChange} required aria-invalid={!!errors.consent} />
+                <span>
+                  I agree to be contacted by CodeBoomz by call, SMS, WhatsApp and email about courses. I have read the{' '}
+                  <Link to="/privacy-policy" target="_blank" rel="noopener">Privacy Policy</Link>.
+                </span>
+              </label>
+              {errors.consent && <span className="enq-error" role="alert">{errors.consent}</span>}
+
               <button
                 type="submit"
                 className="btn btn-primary send-btn"
@@ -342,7 +355,7 @@ export default function Contact() {
             allowFullScreen=""
             loading="lazy"
             referrerPolicy="no-referrer-when-downgrade"
-            title="Code Boomz Location"
+            title="CodeBoomz Location"
           ></iframe>
         </div>
 

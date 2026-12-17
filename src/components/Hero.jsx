@@ -1,59 +1,41 @@
-import React from 'react';
-import { Link } from 'react-router-dom';
-import { ArrowRight, MapPin, Laptop, Sparkles } from 'lucide-react';
-import EnquiryForm, { FEATURED_SLUGS } from './EnquiryForm';
-import { COURSES } from '../data/coursesData';
+import React, { useState } from 'react';
+import { CheckCircle2 } from 'lucide-react';
+import LeadForm from './LeadForm';
 
-const featured = FEATURED_SLUGS.map((s) => COURSES.find((c) => c.slug === s)).filter(Boolean);
+const POINTS = [
+  'Project-based training, not slides',
+  'Three focused programs: FDE, Python Full Stack with AI & ML, Generative AI & Agentic AI',
+  'Free demo class before you decide',
+  'Classroom in Kondapur, Hyderabad, or online',
+];
 
 export default function Hero() {
+  const [lead, setLead] = useState(null);
   return (
-    <div className="hero">
-      <div className="hero-background">
-        <div className="code-pattern"></div>
-      </div>
-
-      <div className="container hero-content">
-        <div className="hero-text">
-          <span className="badge hero-badge">
-            <Laptop size={14} /> Online <span aria-hidden="true">&amp;</span>
-            <MapPin size={14} /> Classroom in Kondapur, Hyderabad
-          </span>
-          <h1>
-            Become a job-ready <span className="highlight">AI &amp; Software Engineer</span>
+    <section className="cb-hero">
+      <div className="cb-hero-bg" aria-hidden="true" />
+      <div className="cb-container cb-hero-grid">
+        <div className="cb-hero-copy">
+          <h1 className="hm-h1">
+            AI and Software Training Institute in Hyderabad:{' '}
+            <span>Learn Forward Deployed Engineering, Python Full Stack and Generative AI</span>
           </h1>
-          <p>
-            Live, mentor-led training with real-world projects. Join online from anywhere, or
-            learn in person at our Kondapur classroom.
+          <p className="cb-hero-sub">
+            CodeBoomz in Kondapur, Hyderabad, trains graduates, freshers and working professionals in three
+            career programs: Forward Deployed Engineer (FDE), Python Full Stack with AI &amp; ML, and
+            Generative AI &amp; Agentic AI. Learn with live projects, a working trainer and a clear
+            syllabus, in classroom or online batches.
           </p>
-
-          <div className="hero-featured" aria-label="Popular programs">
-            <span className="hero-featured-label">
-              <Sparkles size={14} /> Popular programs
-            </span>
-            <div className="hero-featured-links">
-              {featured.map((c) => (
-                <Link key={c.slug} to={`/courses/${c.slug}`} className="hero-course-chip">
-                  {c.title} <ArrowRight size={14} />
-                </Link>
-              ))}
-            </div>
-          </div>
-
-          <div className="hero-buttons">
-            <a href="#enquire" className="btn btn-primary hero-enquire-btn">
-              Get Course Details <ArrowRight size={20} style={{ marginLeft: '0.5rem' }} />
-            </a>
-            <Link to="/courses" className="btn btn-outline">
-              All 10 Programs
-            </Link>
+          <ul className="cb-ticks">{POINTS.map((p) => <li key={p}><CheckCircle2 size={20} /> {p}</li>)}</ul>
+          <div className="cb-hero-actions">
+            <a href="#book" className="cb-btn cb-btn-primary cb-btn-lg">Book a Free Demo Class</a>
+            <a href="#programs" className="cb-btn cb-btn-outline cb-btn-lg">View Courses</a>
           </div>
         </div>
-
-        <div className="hero-form" id="enquire">
-          <EnquiryForm source="Homepage hero" />
+        <div className="cb-hero-form" id="book">
+          <LeadForm idPrefix="home" source="Homepage hero" tone="primary" lead={lead} onDone={setLead} />
         </div>
       </div>
-    </div>
+    </section>
   );
 }

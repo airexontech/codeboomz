@@ -6,13 +6,31 @@ ErrorDocument 404 /404.html
   # Send www.codeboomz.com to codeboomz.com (one version for Google)
   RewriteCond %{HTTP_HOST} ^www\.codeboomz\.com$ [NC]
   RewriteRule ^(.*)$ https://codeboomz.com/$1 [R=301,L]
+  # One address per page: /blog/ and /pages/blog.html go to /blog
+  RewriteCond %{THE_REQUEST} \s/pages/
+  RewriteRule ^pages/(.+)\.html$ https://codeboomz.com/$1 [R=301,L]
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^(.+)/$ https://codeboomz.com/$1 [R=301,L]
   RewriteRule ^index\.html$ - [L]
   RewriteCond %{REQUEST_FILENAME} -f [OR]
   RewriteCond %{REQUEST_FILENAME} -d [OR]
   RewriteCond %{REQUEST_FILENAME} -l
   RewriteRule ^ - [L]
-  RewriteRule ^(about|courses|pricing|contact)/?$ /index.html [L]
-  RewriteRule ^courses/(java-full-stack-ai-cloud|java-full-stack|python-full-stack-ai-ml|python-full-stack|ai-powered-software-development|ai-software-development|forward-deployed-ai-engineer|forward-deployed-ai|generative-ai-agentic-ai|genai|ai-machine-learning-engineering|ai-ml-engineering|data-science-ai-ml|data-science|data-analytics-bi|data-analytics|cloud-computing-devops|cloud-devops|cybersecurity-ethical-hacking|cyber-security)/?$ /index.html [L]
+  RewriteRule ^courses/java-full-stack/?$ https://codeboomz.com/courses/java-full-stack-ai-cloud [R=301,L]
+  RewriteRule ^courses/python-full-stack/?$ https://codeboomz.com/courses/python-full-stack-ai-ml [R=301,L]
+  RewriteRule ^courses/ai-software-development/?$ https://codeboomz.com/courses/ai-powered-software-development [R=301,L]
+  RewriteRule ^courses/forward-deployed-ai-engineer/?$ https://codeboomz.com/courses/forward-deployed-engineer [R=301,L]
+  RewriteRule ^courses/forward-deployed-ai/?$ https://codeboomz.com/courses/forward-deployed-engineer [R=301,L]
+  RewriteRule ^courses/genai/?$ https://codeboomz.com/courses/generative-ai-agentic-ai [R=301,L]
+  RewriteRule ^courses/ai-ml-engineering/?$ https://codeboomz.com/courses/ai-machine-learning-engineering [R=301,L]
+  RewriteRule ^courses/data-science/?$ https://codeboomz.com/courses/data-science-ai-ml [R=301,L]
+  RewriteRule ^courses/data-analytics/?$ https://codeboomz.com/courses/data-analytics-bi [R=301,L]
+  RewriteRule ^courses/cloud-devops/?$ https://codeboomz.com/courses/cloud-computing-devops [R=301,L]
+  RewriteRule ^courses/cyber-security/?$ https://codeboomz.com/courses/cybersecurity-ethical-hacking [R=301,L]
+  RewriteRule ^(about|courses|pricing|contact|blog|fde-readiness-check|privacy-policy|terms|refund-policy)$ /pages/$1.html [L]
+  RewriteRule ^courses/(java-full-stack-ai-cloud|python-full-stack-ai-ml|ai-powered-software-development|forward-deployed-engineer|generative-ai-agentic-ai|ai-machine-learning-engineering|data-science-ai-ml|data-analytics-bi|cloud-computing-devops|cybersecurity-ethical-hacking)$ /pages/courses/$1.html [L]
+  RewriteRule ^blog/(what-is-a-forward-deployed-engineer|fde-vs-solutions-engineer-vs-software-engineer|forward-deployed-engineer-roadmap-for-freshers|forward-deployed-engineer-interview-questions|best-forward-deployed-engineer-projects-for-portfolio|java-full-stack-vs-forward-deployed-engineer)$ /pages/blog/$1.html [L]
+  RewriteRule ^lp/(forward-deployed-engineer|python-full-stack-ai-ml|generative-agentic-ai)$ /pages/lp/$1.html [L]
 </IfModule>
 # END SPA ROUTES
 

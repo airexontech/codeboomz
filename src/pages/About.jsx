@@ -1,5 +1,5 @@
 import React from 'react';
-import Seo from '../components/Seo';
+import Seo, { breadcrumb } from '../components/Seo';
 import { BookOpen, Users, Award, MapPin } from 'lucide-react';
 import FAQ from '../components/FAQ';
 
@@ -7,16 +7,17 @@ export default function About() {
   return (
     <>
     <Seo
-      title="About Code Boomz | Tech Training Institute in Kondapur"
-      description="Code Boomz is a tech training institute in Kondapur, Hyderabad. 1500+ students trained in software development, AI, data and cloud."
+      title="About CodeBoomz | Tech Training Institute in Kondapur"
+      description="CodeBoomz is a tech training institute in Kondapur, Hyderabad. 1500+ students trained in software development, AI, data and cloud."
       path="/about"
+      jsonLd={{ '@context': 'https://schema.org', ...breadcrumb([['About', '/about']]) }}
     />
     <div className="about-page">
       {/* About Hero */}
       <div className="about-hero">
         <div className="container about-hero-content">
           <h1>
-            About <span className="highlight">Us</span>
+            About <span className="highlight">CodeBoomz</span>
           </h1>
           <p className="about-intro-text">
             A future-focused learning platform transforming careers through mentorship

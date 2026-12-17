@@ -293,9 +293,9 @@ export const COURSES = [
   // =========================================================================
   {
     id: 4,
-    slug: "forward-deployed-ai-engineer",
-    legacySlugs: ["forward-deployed-ai"],
-    link: "/courses/forward-deployed-ai-engineer",
+    slug: "forward-deployed-engineer",
+    legacySlugs: ["forward-deployed-ai-engineer", "forward-deployed-ai"],
+    link: "/courses/forward-deployed-engineer",
     name: "Forward Deployed AI Engineer",
     title: "Forward Deployed AI Engineer",
     subtitle: "Solve real business problems by designing, building, integrating, testing, debugging, and deploying production AI-powered solutions.",

@@ -1,8 +1,11 @@
 import React from 'react';
 import { useParams, useLocation } from 'react-router-dom';
 import CourseDetailPage from '../components/CourseDetailPage';
-import Seo, { SITE_URL } from '../components/Seo';
+import Seo, { SITE_URL, breadcrumb } from '../components/Seo';
 import { getCourseBySlug } from '../data/coursesData';
+import { FDE_SLUG } from '../data/fde';
+import { COURSE_SEO } from '../data/seo';
+import FdeCourse from './FdeCourse';
 
 function truncate(text, max = 160) {
   if (!text || text.length <= max) return text;
@@ -25,8 +28,8 @@ export default function CourseDetail({ courseSlug }) {
     return (
       <>
         <Seo
-          title="Course Not Found | Code Boomz"
-          description="The course you are looking for could not be found. Browse all Code Boomz programs."
+          title="Course Not Found | CodeBoomz"
+          description="The course you are looking for could not be found. Browse all CodeBoomz programs."
           path={location.pathname}
           noindex
         />
@@ -35,10 +38,14 @@ export default function CourseDetail({ courseSlug }) {
     );
   }
 
+  if (courseData.slug === FDE_SLUG) return <FdeCourse />;
+
   const path = `/courses/${courseData.slug}`;
-  const description = truncate(courseData.description || courseData.subtitle);
+  const seo = COURSE_SEO[courseData.slug] || {};
+  const description = seo.description || truncate(courseData.description || courseData.subtitle);
   const jsonLd = {
     '@context': 'https://schema.org',
+    '@graph': [{
     '@type': 'Course',
     name: courseData.title,
     description,
@@ -48,15 +55,17 @@ export default function CourseDetail({ courseSlug }) {
       : {}),
     provider: {
       '@type': 'EducationalOrganization',
-      name: 'Code Boomz',
+      '@id': `${SITE_URL}/#organization`,
+      name: 'CodeBoomz',
       url: SITE_URL,
     },
+    }, breadcrumb([['Courses', '/courses'], [courseData.title, path]])],
   };
 
   return (
     <>
       <Seo
-        title={`${courseData.title} Course | Code Boomz`}
+        title={seo.title || `${courseData.title} Course | CodeBoomz`}
         description={description}
         path={path}
         jsonLd={jsonLd}

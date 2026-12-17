@@ -1,5 +1,6 @@
 import React from 'react';
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { Routes, Route, useLocation } from 'react-router-dom';
+import { landingForPath } from './data/landing';
 import ScrollToTop from './components/ScrollToTop';
 import MobileCtaBar from './components/MobileCtaBar';
 import PixelPageView from './components/PixelPageView';
@@ -14,15 +15,26 @@ import CourseDetail from './pages/CourseDetail';
 import Pricing from './pages/Pricing';
 import Contact from './pages/Contact';
 import NotFound from './pages/NotFound';
+import FdeCourse from './pages/FdeCourse';
+import { LandingRoute } from './pages/LandingPage';
+import ReadinessCheck from './pages/ReadinessCheck';
+import Legal from './pages/Legal';
+import Blog from './pages/Blog';
+import BlogPost from './pages/BlogPost';
+import DemoModal from './components/DemoModal';
+import WhatsAppFloat from './components/WhatsAppFloat';
 
+// The router is added by main.jsx (browser) or entry-server.jsx (build).
 export default function App() {
+  // Ad landing pages bring their own slim header, footer and bottom bar.
+  const landing = !!landingForPath(useLocation().pathname);
   return (
-    <BrowserRouter>
+    <>
       <ScrollToTop />
       <PixelPageView />
       <div style={{ display: 'flex', flexDirection: 'column', minHeight: '100vh' }}>
-        <Navbar />
-        <div style={{ flex: 1, paddingTop: 'var(--header-height)' }}>
+        {!landing && <Navbar />}
+        <div style={{ flex: 1 }}>
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/about" element={<About />} />
@@ -32,7 +44,7 @@ export default function App() {
             <Route path="/courses/java-full-stack-ai-cloud" element={<CourseDetail courseSlug="java-full-stack-ai-cloud" />} />
             <Route path="/courses/python-full-stack-ai-ml" element={<CourseDetail courseSlug="python-full-stack-ai-ml" />} />
             <Route path="/courses/ai-powered-software-development" element={<CourseDetail courseSlug="ai-powered-software-development" />} />
-            <Route path="/courses/forward-deployed-ai-engineer" element={<CourseDetail courseSlug="forward-deployed-ai-engineer" />} />
+            <Route path="/courses/forward-deployed-engineer" element={<FdeCourse />} />
             <Route path="/courses/generative-ai-agentic-ai" element={<CourseDetail courseSlug="generative-ai-agentic-ai" />} />
             <Route path="/courses/ai-machine-learning-engineering" element={<CourseDetail courseSlug="ai-machine-learning-engineering" />} />
             <Route path="/courses/data-science-ai-ml" element={<CourseDetail courseSlug="data-science-ai-ml" />} />
@@ -50,16 +62,31 @@ export default function App() {
             {/* Dynamic Route Handler for any slug */}
             <Route path="/courses/:slug" element={<CourseDetail />} />
 
+            {/* Google Ads landing pages (separate from the course pages) */}
+            <Route path="/lp/:slug" element={<LandingRoute />} />
+
             <Route path="/pricing" element={<Pricing />} />
             <Route path="/contact" element={<Contact />} />
+            <Route path="/fde-readiness-check" element={<ReadinessCheck />} />
+            <Route path="/blog" element={<Blog />} />
+            <Route path="/blog/:slug" element={<BlogPost />} />
+            <Route path="/privacy-policy" element={<Legal page="privacy" />} />
+            <Route path="/terms" element={<Legal page="terms" />} />
+            <Route path="/refund-policy" element={<Legal page="refund" />} />
 
             {/* Fallback */}
             <Route path="*" element={<NotFound />} />
           </Routes>
         </div>
-        <Footer />
-        <MobileCtaBar />
+        {!landing && (
+          <>
+            <Footer />
+            <MobileCtaBar />
+            <WhatsAppFloat />
+            <DemoModal />
+          </>
+        )}
       </div>
-    </BrowserRouter>
+    </>
   );
 }

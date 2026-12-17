@@ -1,12 +1,12 @@
 import React from 'react';
-import { Link, useLocation } from 'react-router-dom';
-import { Phone, MessageCircle, Send } from 'lucide-react';
+import { useLocation } from 'react-router-dom';
+import { Phone, MessageCircle, CalendarCheck } from 'lucide-react';
 import { PHONE_E164, WHATSAPP_URL, trackPixel } from '../lib/leads';
+import { openDemo } from '../lib/ui';
 
-/** Sticky bottom bar on phones: Call, WhatsApp and Enquire. Hidden on desktop by CSS. */
+/** Sticky bottom bar on phones: Call, WhatsApp and Book Free Demo. Hidden on desktop by CSS. */
 export default function MobileCtaBar() {
   const { pathname } = useLocation();
-  const enquireHref = pathname === '/' ? '#enquire' : '/contact';
 
   return (
     <nav className="mobile-cta-bar" aria-label="Quick contact">
@@ -18,11 +18,10 @@ export default function MobileCtaBar() {
         onClick={() => trackPixel('Contact', { method: 'whatsapp', placement: 'sticky_bar' })}>
         <MessageCircle size={18} /> WhatsApp
       </a>
-      {enquireHref.startsWith('#') ? (
-        <a href={enquireHref} className="mcta mcta-enquire"><Send size={18} /> Enquire</a>
-      ) : (
-        <Link to={enquireHref} className="mcta mcta-enquire"><Send size={18} /> Enquire</Link>
-      )}
+      <button type="button" className="mcta mcta-enquire"
+        onClick={() => openDemo({ source: `Mobile sticky bar (${pathname})` })}>
+        <CalendarCheck size={18} /> Free Demo
+      </button>
     </nav>
   );
 }

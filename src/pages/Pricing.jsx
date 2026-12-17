@@ -1,5 +1,5 @@
 import React from 'react';
-import Seo from '../components/Seo';
+import Seo, { breadcrumb } from '../components/Seo';
 import { Link } from 'react-router-dom';
 import { Check, BookOpen, Zap, Award } from 'lucide-react';
 import { PRICING_PLANS } from '../data/pricingData';
@@ -14,14 +14,15 @@ export default function Pricing() {
   return (
     <>
     <Seo
-      title="Course Fees & Pricing Plans | Code Boomz"
-      description="Compare Code Boomz training plans and course fees for software development, AI, data and cloud programs in Hyderabad."
+      title="Course Fees and Pricing in Hyderabad | CodeBoomz"
+      description="Compare CodeBoomz training plans and course fees for software development, AI, data and cloud programs. Learn live online or in Kondapur, Hyderabad."
       path="/pricing"
+      jsonLd={{ '@context': 'https://schema.org', ...breadcrumb([['Pricing', '/pricing']]) }}
     />
     <div className="section container" style={{ paddingTop: '2rem', paddingBottom: '5rem' }}>
       <div className="text-center mb-12">
         <h1 className="display-4 fw-bold mb-3" style={{ fontSize: '2.5rem', fontWeight: 800 }}>
-          Simple, Transparent <span style={{ color: "var(--primary)" }}>Pricing</span>
+          Course Fees and <span style={{ color: "var(--primary)" }}>Pricing</span>
         </h1>
         <p className="lead text-muted" style={{ maxWidth: "700px", margin: "0 auto", color: "var(--text-secondary)" }}>
           Choose the perfect plan for your learning journey. No hidden fees.
